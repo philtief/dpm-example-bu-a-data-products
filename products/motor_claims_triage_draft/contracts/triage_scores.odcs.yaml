@@ -1,0 +1,104 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: motor_claims_triage_draft-triage_scores
+version: 1.0.0
+status: draft
+name: Triage scores
+description:
+  usage: Use for approved insurance analysis within authorised reader groups.
+team:
+  name: bu_a_claims_notification_owners
+servers:
+- server: prod
+  type: databricks
+  catalog: dpm_examples
+  schema: motor_claims_triage_draft
+  environment: prod
+schema:
+- name: data
+  properties:
+  - name: record_id
+    logicalType: string
+    description: Unique record identifier.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-001/v1
+      description: Core record identifier
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: record_id must not be null.
+  - name: reporting_date
+    logicalType: date
+    description: Reporting date.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-002/v1
+      description: Reporting reference date
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: reporting_date must not be null.
+  - name: bu_code
+    logicalType: string
+    description: Contributing BU.
+    classification: internal
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-003/v1
+      description: Business unit code
+  quality:
+  - id: accuracy
+    dimension: accuracy
+    type: library
+    metric: invalidValues
+    mustBe: 0
+    description: Published values must pass schema validation.
+  - id: completeness
+    dimension: completeness
+    type: library
+    metric: nullValues
+    mustBe: 0
+    description: Required fields must not be null.
+  - id: conformity
+    dimension: conformity
+    type: library
+    metric: invalidValues
+    mustBe: 0
+    description: Values must conform to documented formats.
+  - id: consistency
+    dimension: consistency
+    type: library
+    metric: missingValues
+    mustBe: 0
+    description: Cross-field references must remain consistent.
+  - id: coverage
+    dimension: coverage
+    type: library
+    metric: rowCount
+    mustBeGreaterThan: 0
+    description: Published dataset must not be empty.
+  - id: timeliness
+    dimension: timeliness
+    type: library
+    metric: rowCount
+    mustBeGreaterOrEqualTo: 1
+    description: Daily refresh must publish current records within SLA.
+  - id: uniqueness
+    dimension: uniqueness
+    type: library
+    metric: duplicateValues
+    mustBe: 0
+    description: Primary identifiers must be unique.
+slaProperties:
+- property: freshness
+  value: 24
+  unit: hours

@@ -1,0 +1,120 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: motor_claims_notification-claims_photos
+version: 1.0.0
+status: active
+name: Claims photos
+description:
+  usage: Use for approved insurance analysis only.
+  limitations: Keep restricted attributes inside the authorised BU. Do not re-identify individuals or
+    redistribute data outside the approved reader groups.
+team:
+  name: bu_a_claims_notification_owners
+servers:
+- server: prod
+  type: databricks
+  catalog: dpm_examples
+  schema: motor_claims_notification
+  environment: prod
+schema:
+- name: claims_photos
+  properties:
+  - name: file_path
+    logicalType: string
+    description: Relative path of the approved file.
+    classification: confidential
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-DOC-0001/v1
+      description: Document storage path
+    - type: glossary
+      url: glossary://term/BU-A-DOC-0011/v1
+      description: Claim photo path
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: file_path must not be null.
+  - name: content_type
+    logicalType: string
+    description: Media type of the file.
+    classification: internal
+    required: true
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-DOC-0002/v1
+      description: Document media type
+    - type: glossary
+      url: glossary://term/BU-A-DOC-0012/v1
+      description: Attachment MIME type
+    quality:
+    - dimension: completeness
+      type: library
+      metric: nullValues
+      mustBe: 0
+      description: content_type must not be null.
+  - name: uploaded_at
+    logicalType: timestamp
+    description: Time the file was received.
+    classification: internal
+    authoritativeDefinitions:
+    - type: glossary
+      url: glossary://term/TERM-DOC-0003/v1
+      description: Document upload timestamp
+    - type: glossary
+      url: glossary://term/BU-A-DOC-0013/v1
+      description: Photo receipt timestamp
+  quality:
+  - id: accuracy
+    dimension: accuracy
+    type: library
+    metric: invalidValues
+    mustBe: 0
+    description: Published values must pass schema validation.
+  - id: completeness
+    dimension: completeness
+    type: library
+    metric: nullValues
+    mustBe: 0
+    description: Required fields must not be null.
+  - id: conformity
+    dimension: conformity
+    type: library
+    metric: invalidValues
+    mustBe: 0
+    description: Values must conform to documented formats.
+  - id: consistency
+    dimension: consistency
+    type: library
+    metric: missingValues
+    mustBe: 0
+    description: Cross-field references must remain consistent.
+  - id: coverage
+    dimension: coverage
+    type: library
+    metric: rowCount
+    mustBeGreaterThan: 0
+    description: Published dataset must not be empty.
+  - id: timeliness
+    dimension: timeliness
+    type: library
+    metric: rowCount
+    mustBeGreaterOrEqualTo: 1
+    description: Daily refresh must publish current records within SLA.
+  - id: uniqueness
+    dimension: uniqueness
+    type: library
+    metric: duplicateValues
+    mustBe: 0
+    description: Primary identifiers must be unique.
+slaProperties:
+- property: freshness
+  value: 24
+  unit: hours
+- property: availability
+  value: 99.5
+  unit: percent
+- property: support
+  value: Weekdays 08:00–18:00 UTC

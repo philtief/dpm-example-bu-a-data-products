@@ -1,0 +1,70 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: offer_performance
+name: Offer performance
+version: 1.2.0
+status: active
+type: sourceAligned
+domain: B1
+tenant: BU-A
+description:
+  purpose: Offer performance for consistent reporting and analysis across participating business units.
+  usage: Use the contracted output ports for product performance and approved analytical use cases.
+  limitations: Daily refresh. Historical coverage starts in January 2024. Figures in this prototype are
+    invented.
+team:
+  name: bu_a_offer_performance_owners
+  members:
+  - username: bu_a_b1_stewards
+    role: steward
+  - username: platform_operations
+    role: platformOwner
+support:
+- channel: '#bu_a-offer-performance'
+  url: https://chat.example/channels/bu_a-offer-performance
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: data
+  name: Data
+  type: tables
+  version: 1.2.0
+  contractId: offer_performance-data
+  customProperties:
+  - property: portKind
+    value: table
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: bu_a_restricted.offer_performance.data
+    vendor: data-marketplace
+  - property: securable
+    value: bu_a_restricted.offer_performance.data
+    vendor: data-marketplace
+  - property: suffix
+    value: p1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+  inputContracts:
+  - id: product_lifecycle-data
+    version: 1.1.0
+inputPorts:
+- name: product_lifecycle
+  version: 1.1.0
+  contractId: product_lifecycle-data
+customProperties:
+- property: runAs
+  value: sp_offer_performance
+  vendor: data-marketplace
+- property: browseGroups
+  value:
+  - bu_a_claims_notification_owners
+  - bu_a_claims_stewards
+  vendor: data-marketplace

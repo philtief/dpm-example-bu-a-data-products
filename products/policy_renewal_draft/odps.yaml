@@ -1,0 +1,61 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: policy_renewal_draft
+name: Policy renewal draft
+version: 1.0.0
+status: draft
+type: aggregate
+domain: B2
+tenant: BU-A
+description:
+  purpose: Draft specification for policy renewal draft in BU A.
+  usage: Internal owner-group review before publication.
+  limitations: Unpublished draft; visible only to the owner group.
+team:
+  name: bu_a_policy_owners
+  members:
+  - username: bu_a_policy_stewards
+    role: steward
+  - username: platform_operations
+    role: platformOwner
+support:
+- channel: '#bu-a-policy'
+  url: https://chat.example/channels/bu-a-policy
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: renewal_draft
+  name: Renewal draft
+  type: tables
+  version: 1.0.0
+  contractId: policy_renewal_draft-renewal_draft
+  customProperties:
+  - property: portKind
+    value: table
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: bu_a_local.policy_renewal_draft.renewal_draft
+    vendor: data-marketplace
+  - property: securable
+    value: bu_a_local.policy_renewal_draft.renewal_draft
+    vendor: data-marketplace
+  - property: suffix
+    value: p1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+customProperties:
+- property: runAs
+  value: sp_policy_renewal_draft
+  vendor: data-marketplace
+- property: browseGroups
+  value:
+  - bu_a_policy_owners
+  vendor: data-marketplace

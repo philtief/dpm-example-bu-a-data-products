@@ -1,0 +1,75 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: claims_reserving_inputs
+name: Claims reserving inputs
+version: 1.4.0
+status: active
+type: consumerAligned
+domain: D1
+tenant: BU-A
+description:
+  purpose: Claims reserving inputs for consistent reporting and analysis across participating business
+    units. Listed so the group knows it exists; access through the BU.
+  usage: Use the contracted output ports for reserving and approved analytical use cases.
+  limitations: Daily refresh. Historical coverage starts in January 2024. Figures in this prototype are
+    invented.
+team:
+  name: bu_a_claims_reserving_inputs_owners
+  members:
+  - username: bu_a_d1_stewards
+    role: steward
+  - username: platform_operations
+    role: platformOwner
+support:
+- channel: '#bu_a-claims-reserving-inputs'
+  url: https://chat.example/channels/bu_a-claims-reserving-inputs
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: data
+  name: Data
+  type: metricViews
+  version: 1.4.0
+  contractId: claims_reserving_inputs-data
+  customProperties:
+  - property: portKind
+    value: metric_view
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: bu_a_global.claims_reserving_inputs.data
+    vendor: data-marketplace
+  - property: securable
+    value: bu_a_global.claims_reserving_inputs.data
+    vendor: data-marketplace
+  - property: suffix
+    value: k1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: true
+    vendor: data-marketplace
+  inputContracts:
+  - id: motor_claims_notification-notifications
+    version: 1.4.0
+  - id: claims_payments_ledger-payments
+    version: 1.2.0
+inputPorts:
+- name: motor_claims_notification
+  version: 1.4.0
+  contractId: motor_claims_notification-notifications
+- name: claims_payments_ledger
+  version: 1.2.0
+  contractId: claims_payments_ledger-payments
+customProperties:
+- property: runAs
+  value: sp_claims_reserving_inputs
+  vendor: data-marketplace
+- property: browseGroups
+  value:
+  - all_account_users
+  vendor: data-marketplace

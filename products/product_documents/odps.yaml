@@ -1,0 +1,70 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: product_documents
+name: Product documents
+version: 1.0.0
+status: active
+type: sourceAligned
+domain: B1
+tenant: BU-A
+description:
+  purpose: Product documents for consistent reporting and analysis across participating business units.
+  usage: Use the contracted output ports for product lifecycle and approved analytical use cases.
+  limitations: Daily refresh. Historical coverage starts in January 2024. Figures in this prototype are
+    invented.
+team:
+  name: bu_a_product_documents_owners
+  members:
+  - username: bu_a_b1_stewards
+    role: steward
+  - username: platform_operations
+    role: platformOwner
+support:
+- channel: '#bu_a-product-documents'
+  url: https://chat.example/channels/bu_a-product-documents
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: data
+  name: Data
+  type: files
+  version: 1.0.0
+  contractId: product_documents-data
+  customProperties:
+  - property: portKind
+    value: volume
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: bu_a_restricted.product_documents.data
+    vendor: data-marketplace
+  - property: securable
+    value: bu_a_restricted.product_documents.data
+    vendor: data-marketplace
+  - property: suffix
+    value: p1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: false
+    vendor: data-marketplace
+  inputContracts:
+  - id: offer_performance-data
+    version: 1.2.0
+inputPorts:
+- name: offer_performance
+  version: 1.2.0
+  contractId: offer_performance-data
+customProperties:
+- property: runAs
+  value: sp_product_documents
+  vendor: data-marketplace
+- property: browseGroups
+  value:
+  - bu_a_claims_notification_owners
+  - bu_a_claims_stewards
+  vendor: data-marketplace

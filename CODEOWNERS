@@ -1,0 +1,12 @@
+* @philtief
+/products/brand_awareness/ @philtief/bu_a_a1_stewards @philtief/bu_a_brand_awareness_owners
+/products/claims_intake_draft/ @philtief/bu_a_claims_notification_owners
+/products/claims_reserving_inputs/ @philtief/bu_a_claims_reserving_inputs_owners @philtief/bu_a_d1_stewards
+/products/customer_contact_events/ @philtief/bu_a_a1_stewards @philtief/bu_a_customer_contact_events_owners
+/products/motor_claims_notification/ @philtief/bu_a_claims_notification_owners @philtief/bu_a_claims_stewards
+/products/motor_claims_triage_draft/ @philtief/bu_a_claims_notification_owners @philtief/bu_a_claims_stewards
+/products/offer_performance/ @philtief/bu_a_b1_stewards @philtief/bu_a_offer_performance_owners
+/products/policy_master/ @philtief/bu_a_b2_stewards @philtief/bu_a_policy_master_owners
+/products/policy_renewal_draft/ @philtief/bu_a_policy_owners @philtief/bu_a_policy_stewards
+/products/product_catalogue/ @philtief/bu_a_b1_stewards @philtief/bu_a_product_catalogue_owners
+/products/product_documents/ @philtief/bu_a_b1_stewards @philtief/bu_a_product_documents_owners

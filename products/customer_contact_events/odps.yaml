@@ -1,0 +1,63 @@
+apiVersion: v1.1.0
+kind: DataProduct
+id: customer_contact_events
+name: Customer contact events
+version: 1.3.0
+status: active
+type: aggregate
+domain: A1
+tenant: BU-A
+description:
+  purpose: Customer contact events for consistent reporting and analysis across participating business
+    units. Listed so the group knows it exists; access through the BU.
+  usage: Use the contracted output ports for customer profiles and approved analytical use cases.
+  limitations: Daily refresh. Historical coverage starts in January 2024. Figures in this prototype are
+    invented.
+team:
+  name: bu_a_customer_contact_events_owners
+  members:
+  - username: bu_a_a1_stewards
+    role: steward
+  - username: platform_operations
+    role: platformOwner
+support:
+- channel: '#bu_a-customer-contact-events'
+  url: https://chat.example/channels/bu_a-customer-contact-events
+  tool: teams
+  scope: interactive
+outputPorts:
+- id: data
+  name: Data
+  type: functions
+  version: 1.3.0
+  contractId: customer_contact_events-data
+  customProperties:
+  - property: portKind
+    value: function
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: bu_a_global.customer_contact_events.data
+    vendor: data-marketplace
+  - property: securable
+    value: bu_a_global.customer_contact_events.data
+    vendor: data-marketplace
+  - property: suffix
+    value: p1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: false
+    vendor: data-marketplace
+customProperties:
+- property: runAs
+  value: sp_customer_contact_events
+  vendor: data-marketplace
+- property: browseGroups
+  value:
+  - all_account_users
+  vendor: data-marketplace
