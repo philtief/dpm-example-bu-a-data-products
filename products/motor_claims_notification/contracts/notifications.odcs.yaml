@@ -19,24 +19,6 @@ servers:
 schema:
 - name: notifications
   properties:
-  - name: notification_id
-    logicalType: string
-    description: Unique identifier of the claim notification.
-    classification: internal
-    required: true
-    authoritativeDefinitions:
-    - type: glossary
-      url: glossary://term/TERM-CLM-0012/v3
-      description: Claim notification identifier
-    - type: glossary
-      url: glossary://term/BU-A-CLM-0042/v1
-      description: Motor FNOL reference
-    quality:
-    - dimension: completeness
-      type: library
-      metric: nullValues
-      mustBe: 0
-      description: notification_id must not be null.
   - name: policy_id
     logicalType: string
     description: Policy identifier in Policy master.
