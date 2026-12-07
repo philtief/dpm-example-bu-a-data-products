@@ -174,6 +174,44 @@ outputPorts:
     version: 1.3.0
   - id: broker_portfolio-data
     version: 1.4.0
+- id: notifications-archive
+  name: Notifications archive
+  type: tables
+  version: 1.4.0
+  contractId: motor_claims_notification-notifications-archive
+  customProperties:
+  - property: portKind
+    value: table
+    vendor: data-marketplace
+  - property: platform
+    value: databricks
+    vendor: data-marketplace
+  - property: location
+    value: bu_a_global.motor_claims_notification.notifications
+    vendor: data-marketplace
+  - property: securable
+    value: bu_a_global.motor_claims_notification.notifications
+    vendor: data-marketplace
+  - property: suffix
+    value: p1
+    vendor: data-marketplace
+  - property: requestMode
+    value: request
+    vendor: data-marketplace
+  - property: outboundAllowed
+    value: false
+    vendor: data-marketplace
+  - property: shareRegions
+    value:
+    - APAC
+    vendor: data-marketplace
+  inputContracts:
+  - id: policy_master-data
+    version: 1.4.0
+  - id: customer_contact_events-data
+    version: 1.3.0
+  - id: broker_portfolio-data
+    version: 1.4.0
 inputPorts:
 - name: policy_master
   version: 1.4.0
