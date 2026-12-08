@@ -1,6 +1,6 @@
 apiVersion: v3.2.0
 kind: DataContract
-id: product_catalogue-data
+id: bu_a_product_catalogue-data
 version: 1.4.0
 status: active
 name: Data

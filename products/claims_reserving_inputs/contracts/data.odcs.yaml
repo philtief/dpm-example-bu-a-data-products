@@ -1,6 +1,6 @@
 apiVersion: v3.2.0
 kind: DataContract
-id: claims_reserving_inputs-data
+id: bu_a_claims_reserving_inputs-data
 version: 1.4.0
 status: active
 name: KPIs

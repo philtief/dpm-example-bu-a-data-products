@@ -1,6 +1,6 @@
 apiVersion: v1.1.0
 kind: DataProduct
-id: claims_reserving_inputs
+id: bu_a_claims_reserving_inputs
 name: Claims reserving inputs
 version: 1.4.0
 status: active
@@ -30,7 +30,7 @@ outputPorts:
   name: Data
   type: metricViews
   version: 1.4.0
-  contractId: claims_reserving_inputs-data
+  contractId: bu_a_claims_reserving_inputs-data
   customProperties:
   - property: portKind
     value: metric_view
@@ -54,14 +54,14 @@ outputPorts:
     value: true
     vendor: data-marketplace
   inputContracts:
-  - id: motor_claims_notification-notifications
+  - id: bu_a_motor_claims_notification-notifications
     version: 1.4.0
   - id: claims_payments_ledger-payments
     version: 1.2.0
 inputPorts:
-- name: motor_claims_notification
+- name: bu_a_motor_claims_notification
   version: 1.4.0
-  contractId: motor_claims_notification-notifications
+  contractId: bu_a_motor_claims_notification-notifications
 - name: claims_payments_ledger
   version: 1.2.0
   contractId: claims_payments_ledger-payments
